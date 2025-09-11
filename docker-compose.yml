@@ -6,9 +6,10 @@ services:
       - "3000:3000"
     volumes:
       - .:/app
-      - /app/node_modules
+      - node_modules:/app/node_modules
     environment:
       - MONGODB_URI=mongodb://mongo:27017/lineworkshop
+    command: sh -c "npm run dev"
     depends_on:
       - mongo
 
@@ -21,3 +22,4 @@ services:
       - mongo-data:/data/db
 volumes:
   mongo-data:
+  node_modules:
